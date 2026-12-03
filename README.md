@@ -1,104 +1,80 @@
-# 🍳 Taam Patuach (טעם פתוח)
-
-### *A Community of Recipes*
-
+🍳 Taam Patuach (טעם פתוח)
+A Community of Recipes
 <div align="center">
 
-🍳 **Recipe Sharing Platform** | 🐍 **Python 3.9+** | 🅰️ **Angular 17+** | ⚗️ **Flask 3.0+** | 📄 **MIT License**
+🍳 Recipe Sharing Platform | 🐍 Python 3.9+ | 🅰️ Angular 17+ | ⚗️ Flask 3.0+ | 📄 MIT License
 
 </div>
+📖 About The Project
 
----
+Taam Patuach is a full-stack recipe sharing platform that connects home cooks and food enthusiasts. Users can find recipes based on the ingredients they already have at home, share their own recipes, and browse a community-built recipe gallery.
 
-## 📖 About The Project
+The backend is a Flask REST API with JWT authentication and role-based access control. The frontend is an Angular single-page application.
 
-**Taam Patuach** is a full-stack recipe sharing platform that connects home cooks and food enthusiasts. The platform enables users to discover recipes based on ingredients they already have at home, share their own culinary creations, and build a vibrant cooking community.
+✨ Key Highlights
+🔍 Ingredient-Based Search - Find recipes using the ingredients you have at home, ranked by match percentage
+🖼️ Image Gallery - Each recipe has 4 images: the original plus 3 variations generated automatically with Pillow
+👥 Role-Based Access Control - Three roles: Reader, Content Creator, and Admin
+🎯 Match Score Algorithm - Recipes are ranked by how many of their ingredients the user already has
+🔊 Text-to-Speech - Listen to recipe instructions
+⭐ Rating System - Rate recipes and sort by rating
+📱 Responsive Design - Works on desktop and mobile screens
+🚀 Features
+For All Users
+Browse the recipe gallery with filtering
+Search recipes by ingredients, with a match percentage for each result
+Filter by preparation time, rating, and kosher type (Dairy/Meat/Parve)
+Sort recipes by rating or preparation time
+View detailed recipe pages with full instructions
+Listen to recipe instructions using text-to-speech
+For Content Creators
+Upload new recipes with an image
+Automatic generation of 3 image variations (black & white, rotated, cropped/filtered)
+Personal profile area
+Manage uploaded recipes
+For Administrators
+Approve content creator requests
+Moderate and delete recipes
+Manage user permissions
+View all pending user requests
+🛠️ Technologies
+Backend
+Python 3.9+ - Core programming language
+Flask - Web framework
+SQLAlchemy - ORM for database operations
+SQLite - Database (see Planned Improvements)
+Pillow (PIL) - Image processing
+JWT - Authentication and authorization
+Frontend
+Angular 17+ - Frontend framework
+TypeScript - Type-safe development
+RxJS - Reactive programming
+Angular Material - UI components
+HTML5 & CSS3 - Markup and styling
+Additional Tools
+Git - Version control
+REST API - Communication between frontend and backend
+🎯 Recipe Matching Algorithm
 
-### ✨ Key Highlights
+The core of the search is an ingredient-matching algorithm:
 
-- 🔍 **Smart Ingredient-Based Search** - Find recipes using ingredients you have at home
-- 🖼️ **Advanced Image Gallery** - Each recipe features 4 images (original + 3 AI-generated variations)
-- 👥 **Role-Based Access Control** - User roles: Reader, Content Creator, and Admin
-- 🎯 **Match Score Algorithm** - Intelligent recipe matching based on available ingredients
-- 🔊 **Text-to-Speech** - Listen to recipe instructions
-- ⭐ **Rating System** - Rate and review recipes
-- 📱 **Responsive Design** - Works seamlessly on all devices
+Set Operations - Python sets are used for efficient ingredient comparison
+Intersection - Finds the ingredients shared between the user's input and each recipe
+Match Score - Calculates the percentage match: (common ingredients / required ingredients) × 100
+Sorting - Recipes that need the fewest additional ingredients appear first
 
----
+Example:
 
-## 🚀 Features
-
-### For All Users
-- Browse recipe gallery with advanced filtering
-- Search recipes by ingredients with match percentage
-- Filter by preparation time, rating, and kosher type (Dairy/Meat/Parve)
-- Sort recipes by rating or preparation time
-- View detailed recipe pages with full instructions
-- Listen to recipe instructions using text-to-speech
-
-### For Content Creators
-- Upload new recipes with images
-- Automatic generation of 3 image variations (B&W, rotated, special effects)
-- Personal profile area
-- Manage uploaded recipes
-
-### For Administrators
-- Approve content creator requests
-- Moderate and delete recipes
-- Manage user permissions
-- View all user requests
-
----
-
-## 🛠️ Technologies
-
-### Backend
-- **Python 3.9+** - Core programming language
-- **Flask** - Web framework
-- **SQLAlchemy** - ORM for database operations
-- **SQLite** - Database
-- **Pillow (PIL)** - Image processing and manipulation
-- **JWT** - Authentication and authorization
-
-### Frontend
-- **Angular 17+** - Frontend framework
-- **TypeScript** - Type-safe development
-- **RxJS** - Reactive programming
-- **Angular Material** - UI components
-- **HTML5 & CSS3** - Markup and styling
-
-### Additional Tools
-- **Git** - Version control
-- **REST API** - Communication between frontend and backend
-
----
-
-## 🎯 Smart Recipe Matching Algorithm
-
-The core of Taam Patuach is its intelligent recipe matching system:
-
-1. **Set Operations** - Uses Python sets for efficient ingredient comparison
-2. **Intersection Calculation** - Finds common ingredients between user input and recipes
-3. **Match Score** - Calculates percentage match: `(common ingredients / required ingredients) × 100`
-4. **Smart Sorting** - Prioritizes recipes requiring minimal additional purchases
-
-**Example:**
-- Recipe requires: Flour, Eggs, Sugar, Butter (4 ingredients)
-- User has: Flour, Eggs (2 ingredients)
-- Match Score: 50%
-
----
-
-## 📂 Project Structure
-
-```
+Recipe requires: Flour, Eggs, Sugar, Butter (4 ingredients)
+User has: Flour, Eggs (2 ingredients)
+Match Score: 50%
+📂 Project Structure
 RecipeSharingPlatform/
 ├── backend/
 │   ├── app.py              # Flask application entry point
 │   ├── models/             # Database models (User, Recipe, Ingredient)
 │   ├── routes/             # API endpoints
-│   ├── utils/              # Helper functions (image processing)
-│   └── database.db         # SQLite database
+│   └── utils/              # Helper functions (image processing)
 │
 ├── frontend/
 │   ├── src/
@@ -111,77 +87,59 @@ RecipeSharingPlatform/
 │   └── angular.json
 │
 └── README.md
-```
 
----
+The SQLite database file is created locally when the server runs and is not part of the repository.
 
-## 🔐 User Roles & Permissions
+🔐 User Roles & Permissions
+Role	Browse Recipes	Search	Rate	Upload Recipes	Delete Recipes	Approve Users
+Reader	✅	✅	✅	❌	❌	❌
+Content Creator	✅	✅	✅	✅	❌	❌
+Admin	✅	✅	✅	✅	✅	✅
 
-| Role | Browse Recipes | Search | Rate | Upload Recipes | Delete Recipes | Approve Users |
-|------|---------------|--------|------|----------------|----------------|---------------|
-| **Reader** | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
-| **Content Creator** | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
-| **Admin** | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+Permissions are enforced on the server with decorators, and on the client with Angular route guards.
 
----
+🖼️ Image Processing
 
-## 🖼️ Image Processing
+When a Content Creator uploads a recipe image, the server automatically:
 
-When a user uploads a recipe image, the system automatically:
-
-1. Saves the original image
-2. Generates 3 variations using Pillow:
-   - Black & White version
-   - Rotated version
-   - Special effect version (e.g., cropped, filtered)
-3. Stores all 4 images with unique filenames
-4. Saves file paths in database as JSON
-
-Each recipe features a complete image gallery for better visual experience.
-
----
-
-## 💾 Database Schema
-
-### BaseModel
-- `id` - Primary key (inherited by all models)
-- `save()` - Method to persist data
-
-### User
-- `username` - Unique username
-- `password` - Hashed password
-- `role` - User role (Admin/Uploader/Reader)
-- `is_approved_uploader` - Approval status
-
-### Recipe
-- `title` - Recipe name
-- `description` - Recipe description
-- `instructions` - Step-by-step instructions
-- `prep_time` - Preparation time in minutes
-- `type` - Kosher type (Dairy/Meat/Parve)
-- `image_path` - Original image path
-- `variation_paths` - JSON array of variation image paths
-- `rating` - Average rating
-- `user_id` - Foreign key to User
-
-### IngredientEntry
-- `recipe_id` - Foreign key to Recipe
-- `ingredient_name` - Ingredient name
-- `amount` - Quantity
-- `unit` - Unit of measurement (cup, gram, etc.)
-
----
-
-## 🚦 Getting Started
-
-### Prerequisites
-- Python 3.9 or higher
-- Node.js 18+ and npm
-- Angular CLI
-
-### Backend Setup
-
-```bash
+Saves the original image
+Generates 3 variations using Pillow (no AI is involved):
+Black & white version
+Rotated version
+Special effect version (e.g., cropped, filtered)
+Stores all 4 images with unique filenames
+Saves the file paths in the database as JSON
+💾 Database Schema
+BaseModel
+id - Primary key (inherited by all models)
+save() - Method to persist data
+User
+username - Unique username
+password - Hashed password
+role - User role (Admin/Uploader/Reader)
+is_approved_uploader - Approval status
+Recipe
+title - Recipe name
+description - Recipe description
+instructions - Step-by-step instructions
+prep_time - Preparation time in minutes
+type - Kosher type (Dairy/Meat/Parve)
+image_path - Original image path
+variation_paths - JSON array of variation image paths
+rating - Average rating
+user_id - Foreign key to User
+IngredientEntry
+recipe_id - Foreign key to Recipe
+ingredient_name - Ingredient name
+amount - Quantity
+unit - Unit of measurement (cup, gram, etc.)
+🚦 Getting Started
+Prerequisites
+Python 3.9 or higher
+Node.js 18+ and npm
+Angular CLI
+Backend Setup
+bash
 # Navigate to backend directory
 cd backend
 
@@ -199,13 +157,11 @@ pip install -r requirements.txt
 
 # Run the Flask server
 python app.py
-```
 
-The backend server will run on `http://localhost:5000`
+The backend server will run on http://localhost:5000
 
-### Frontend Setup
-
-```bash
+Frontend Setup
+bash
 # Navigate to frontend directory
 cd frontend
 
@@ -214,66 +170,53 @@ npm install
 
 # Run the Angular development server
 ng serve
-```
 
-The frontend will run on `http://localhost:4200`
+The frontend will run on http://localhost:4200
 
----
-
-## 📝 API Endpoints
-
-### Authentication
-- `POST /api/register` - Register new user
-- `POST /api/login` - User login
-- `POST /api/logout` - User logout
-
-### Recipes
-- `GET /api/recipes` - Get all recipes
-- `GET /api/recipes/:id` - Get specific recipe
-- `POST /api/recipes` - Create new recipe (Content Creator only)
-- `DELETE /api/recipes/:id` - Delete recipe (Admin only)
-- `POST /api/recipes/search` - Search by ingredients
-
-### Users
-- `GET /api/users/profile` - Get user profile
-- `PUT /api/users/profile` - Update profile
-- `POST /api/users/request-upload` - Request content creator status
-- `GET /api/admin/requests` - Get pending requests (Admin only)
-- `PUT /api/admin/approve/:id` - Approve user (Admin only)
-
----
-
-## 📋 API Examples
-
-### Register New User
-```json
+📝 API Endpoints
+Authentication
+POST /api/register - Register new user
+POST /api/login - User login
+POST /api/logout - User logout
+Recipes
+GET /api/recipes - Get all recipes
+GET /api/recipes/:id - Get specific recipe
+POST /api/recipes - Create new recipe (Content Creator only)
+DELETE /api/recipes/:id - Delete recipe (Admin only)
+POST /api/recipes/search - Search by ingredients
+Users
+GET /api/users/profile - Get user profile
+PUT /api/users/profile - Update profile
+POST /api/users/request-upload - Request content creator status
+GET /api/admin/requests - Get pending requests (Admin only)
+PUT /api/admin/approve/:id - Approve user (Admin only)
+📋 API Examples
+Register New User
+json
 POST /api/register
 {
   "username": "johndoe",
-  "password": "securePassword123",
-  "email": "john@example.com"
+  "password": "securePassword123"
 }
-```
 
-**Response:**
-```json
+Response:
+
+json
 {
   "success": true,
   "message": "User registered successfully",
   "user_id": 123
 }
-```
-
-### Search Recipes by Ingredients
-```json
+Search Recipes by Ingredients
+json
 POST /api/recipes/search
 {
   "ingredients": ["flour", "eggs", "sugar", "butter"]
 }
-```
 
-**Response:**
-```json
+Response:
+
+json
 {
   "recipes": [
     {
@@ -296,10 +239,8 @@ POST /api/recipes/search
     }
   ]
 }
-```
-
-### Create New Recipe
-```json
+Create New Recipe
+json
 POST /api/recipes
 Content-Type: multipart/form-data
 
@@ -323,10 +264,10 @@ Content-Type: multipart/form-data
   ],
   "image": <file>
 }
-```
 
-**Response:**
-```json
+Response:
+
+json
 {
   "success": true,
   "recipe_id": 78,
@@ -340,78 +281,30 @@ Content-Type: multipart/form-data
     ]
   }
 }
-```
+🎨 Planned Improvements
+[ ] Migrate from SQLite to PostgreSQL for production deployment
+[ ] Social sharing integration
+[ ] Recipe collections/favorites
+[ ] Nutritional information
+[ ] Cooking timer integration
+[ ] Mobile app version
+[ ] Multi-language support
+👩‍💻 Development
 
----
+This project was built as part of a full-stack development course, and I built it on my own. It was my first project with both a server and a client. It focuses on:
 
-## 🎨 Features In Development
+ORM-based approach using SQLAlchemy
+Role-based access control with decorators and route guards
+Image processing with Pillow
+Efficient algorithms using Python sets
+RESTful API design
+Frontend development with Angular
+📄 License
 
-- [ ] Social sharing integration
-- [ ] Recipe collections/favorites
-- [ ] Nutritional information
-- [ ] Cooking timer integration
-- [ ] Mobile app version
-- [ ] Multi-language support
+This project is licensed under the MIT License.
 
----
+📧 Contact
 
-## 👩‍💻 Development
+Chana Winefeld - @Chana-Winefeld
 
-This project was built as part of a full-stack development course, emphasizing:
-- **ORM-based approach** using SQLAlchemy
-- **Role-based access control** with decorators
-- **Image processing** with Pillow
-- **Efficient algorithms** using Python sets
-- **RESTful API design**
-- **Modern frontend development** with Angular
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to:
-1. Fork the project
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
-
-## 📧 Contact
-
-Chana Winefeld - [@Chana-Winefeld](https://github.com/Chana-Winefeld)
-
-Project Link: [https://github.com/Chana-Winefeld/RecipeSharingPlatform](https://github.com/Chana-Winefeld/RecipeSharingPlatform)
-
----
-
-## 🙏 Acknowledgments
-
-- Built with passion for cooking and technology
-- Special thanks to the development community
-- Inspired by the joy of sharing recipes
-
----
-
-## 📌 Summary
-
-**Taam Patuach** is an intelligent recipe-sharing platform that makes cooking easier by helping users discover recipes based on ingredients they already have at home. With smart matching algorithms, beautiful image galleries, and a vibrant community, Taam Patuach transforms the way people find, share, and enjoy recipes.
-
-Whether you're looking for dinner inspiration with limited ingredients or want to share your culinary masterpieces with the world, Taam Patuach is your cooking companion.
-
----
-
-<div align="center">
-
-**Made with ❤️ and 🍳 by Chana Winefeld**
-
-*Share your recipes, inspire the community!*
-
-</div>
+Project Link: https://github.com/Chana-Winefeld/RecipeSharingPlatform
